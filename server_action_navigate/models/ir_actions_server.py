@@ -65,7 +65,7 @@ class IrActionsServer(models.Model):
         mapped_field_value = ".".join(lines.mapped("field_id.name"))
 
         item_ids = eval_context["records"].mapped(mapped_field_value).ids
-        domain = "[('id','in',[" + ",".join(map(str, item_ids)) + "])]"
+        domain = [("id", "in", item_ids)]
 
         if self.navigate_action_id:
             # Use Defined action if defined
@@ -80,7 +80,8 @@ class IrActionsServer(models.Model):
                 "res_model": self.navigate_model_id.model,
                 "target": "current",
                 "type": "ir.actions.act_window",
-                "view_mode": "tree,form",
+                "view_mode": "list,form",
+                "views": [(False, "list"), (False, "form")],
             }
 
         return result
